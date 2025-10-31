@@ -146,13 +146,13 @@ function Header() {
                 Interior Design
               </p>
               <p
-                onClick={() => navigate("/architect")}
+                onClick={() => navigate("/architect-design")}
                 className="cursor-pointer hover:text-yellow-400"
               >
                 Architect
               </p>
               <p
-                onClick={() => navigate("/engineering")}
+                onClick={() => navigate("/engineering-works")}
                 className="cursor-pointer hover:text-yellow-400"
               >
                 Engineering Works
