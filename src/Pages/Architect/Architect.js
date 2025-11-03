@@ -6,9 +6,6 @@ import {
   FaDraftingCompass,
   FaHardHat,
   FaProjectDiagram,
-  FaCity,
-  FaTools,
-  FaCubes,
 } from "react-icons/fa";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
