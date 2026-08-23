@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import Header from '../Components/Header/Header'
 import HomeSlider from '../Components/Home/HomeSlider'
-import ImageGrid from '../Components/Home/ImageGrid'
 import AboutSection from '../Components/Home/AboutSection'
 import ContactSection from '../Components/Home/ContactSection'
 import Footer from '../Components/Footer/Footer'

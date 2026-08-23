@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 
@@ -62,18 +63,18 @@ function HomeSlider() {
                                 </p>
 
                                 <p className=" gap-4 flex ">
-                                    <a
-                                        href="#"
-                                        className="inline-block mt-6 hover:text-black hover:bg-white border border-white text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold  transition w-full sm:w-auto"
+                                    <Link
+                                        to="/contact"
+                                        className="inline-block mt-6 hover:text-black hover:bg-white border border-white text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold  transition w-full sm:w-auto text-center"
                                     >
                                         Get Started
-                                    </a>
-                                    <a
-                                        href="#"
-                                        className="inline-block mt-6 border hover:text-black hover:bg-white border-white text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold  transition w-full sm:w-auto"
+                                    </Link>
+                                    <Link
+                                        to="/about"
+                                        className="inline-block mt-6 border hover:text-black hover:bg-white border-white text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg font-semibold  transition w-full sm:w-auto text-center"
                                     >
                                         Learn More
-                                    </a>
+                                    </Link>
                                 </p>
                             </div>
                         </div>

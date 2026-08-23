@@ -1,8 +1,16 @@
 import React from "react";
-import { FaRulerCombined, FaLightbulb, FaCubes } from "react-icons/fa";
+import { FaRulerCombined, FaLightbulb, FaCubes, FaHome, FaBuilding, FaHospital } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
 const services = [
+  {
+    title: "Interior Design",
+    description:
+      "The interior dynamics of built spaces and reasonable standards to be greeting and welcoming.",
+    icon: <FaLightbulb className="text-5xl text-[#b8966b]" />,
+    img: "https://wpbim.themescamp.com/wp-content/uploads/2020/07/img-01-1.jpg",
+    path: "/interior-design"
+  },
   {
     title: "Architecture Studio",
     description:
@@ -13,12 +21,28 @@ const services = [
 
   },
   {
-    title: "Interior Design",
+    title: "Residential Design",
     description:
-      "The interior dynamics of built spaces and reasonable standards to be greeting and welcoming.",
-    icon: <FaLightbulb className="text-5xl text-[#b8966b]" />,
-    img: "https://wpbim.themescamp.com/wp-content/uploads/2020/07/img-01-1.jpg",
-    path: "/interior-design"
+      "Livable, layered interiors for homes and apartments — planned around how you actually live.",
+    icon: <FaHome className="text-5xl text-[#b8966b]" />,
+    img: "https://cdn.decorilla.com/online-decorating/wp-content/uploads/2025/06/living-room-by-top-interior-design-website-Decorilla-designer-Catherine-W.--1024x682.jpg?width=900",
+    path: "/residental-design"
+  },
+  {
+    title: "Commercial Design",
+    description:
+      "Brand-centric offices, retail and coworking spaces built for productivity and presence.",
+    icon: <FaBuilding className="text-5xl text-[#b8966b]" />,
+    img: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=900&auto=format&fit=crop",
+    path: "/commercial-design"
+  },
+  {
+    title: "Hospital Design",
+    description:
+      "Patient-centric, hygienic, and accessible healthcare interiors that support healing.",
+    icon: <FaHospital className="text-5xl text-[#b8966b]" />,
+    img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=900&auto=format&fit=crop",
+    path: "/hospital-design"
   },
   {
     title: "Engineering Works",
@@ -66,7 +90,7 @@ function OurServices() {
               </h3>
               <p className="text-gray-600 mb-6">{service.description}</p>
               <button className="bg-[#b8966b] text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-[#a88757] transition"
-              onClick={()=> navigate("/interior-design")}>
+              onClick={()=> navigate(service.path)}>
                 Show More
               </button>
             </div>

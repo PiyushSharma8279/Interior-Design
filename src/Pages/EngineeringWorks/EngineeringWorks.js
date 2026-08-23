@@ -2,12 +2,10 @@ import React, { useEffect } from "react";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 import {
-  FaTools,
   FaCogs,
   FaIndustry,
   FaWrench,
   FaRegLightbulb,
-  FaProjectDiagram,
 } from "react-icons/fa";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";

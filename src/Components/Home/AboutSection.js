@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function AboutSection() {
   return (
@@ -15,11 +16,11 @@ function AboutSection() {
         {/* Overlay */}
         <div className="absolute inset-0 bg-white/60 flex flex-col justify-center items-center text-center p-8 rounded-lg">
           <p className="text-sm uppercase tracking-widest text-[#a4895b] mb-2">
-            Since 1999
+            Homespace Interiors & Designs
           </p>
-          <h1 className="text-[100px] font-bold text-black leading-none">21</h1>
+          <h1 className="text-[70px] sm:text-[100px] font-bold text-black leading-none">12.6K+</h1>
           <p className="text-gray-600 text-lg font-medium tracking-wide">
-            Years Experience
+            Happy Followers & Clients
           </p>
         </div>
       </div>
@@ -30,13 +31,13 @@ function AboutSection() {
           About the Company
         </p>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-snug mb-6">
-          The Best Interior <br /> Designers for a new project.
+          The Best Interior <br /> Designers for your next project.
         </h2>
         <p className="text-gray-600 text-lg leading-relaxed mb-8">
-          Architecture bibendum pharetra eleifend. Suspendisse vel volutpat
-          purus, sit amet bibendum nisl. Cras mollis turpis a ipsum ultrices,
-          nec condimentum ipsum consequat. Mauris vitae consequat nibh, vitae
-          interdum mi.
+          Homespace Interiors & Designs is a Hyderabad-based studio delivering
+          interiors, exteriors, commercial fit-outs, architecture,
+          landscaping, construction, renovation, fabrication and 3D design —
+          all under one roof, from concept to handover.
         </p>
 
         {/* Tags */}
@@ -48,14 +49,20 @@ function AboutSection() {
             Interior Design
           </span>
           <span className="uppercase text-sm tracking-wider text-gray-700 border-b border-gray-300 hover:text-[#a4895b] cursor-pointer transition">
-            Furniture
+            Renovation
+          </span>
+          <span className="uppercase text-sm tracking-wider text-gray-700 border-b border-gray-300 hover:text-[#a4895b] cursor-pointer transition">
+            3D Design
           </span>
         </div>
 
         {/* Button */}
-        <button className="bg-[#a4895b] text-white px-8 py-3 rounded-md font-medium hover:bg-[#8c744d] transition">
+        <Link
+          to="/about"
+          className="inline-block bg-[#a4895b] text-white px-8 py-3 rounded-md font-medium hover:bg-[#8c744d] transition"
+        >
           Read More
-        </button>
+        </Link>
       </div>
     </section>
   );

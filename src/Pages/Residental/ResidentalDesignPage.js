@@ -1,12 +1,24 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
+import siteConfig from "../../config/siteConfig";
 
 
 export default function ResidentialDesignPage({ projects = null }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const [enquiry, setEnquiry] = useState({ name: "", email: "", phone: "", message: "" });
+  const handleEnquiryChange = (e) => {
+    const { name, value } = e.target;
+    setEnquiry((prev) => ({ ...prev, [name]: value }));
+  };
+  const handleEnquirySubmit = (e) => {
+    e.preventDefault();
+    const body = `Name: ${enquiry.name}%0APhone: ${enquiry.phone}%0AEmail: ${enquiry.email}%0A%0AMessage:%0A${enquiry.message}`;
+    window.location.href = `mailto:${siteConfig.email}?subject=Residential Design Enquiry&body=${body}`;
+  };
 
   const sampleProjects = [
     {
@@ -206,30 +218,18 @@ export default function ResidentialDesignPage({ projects = null }) {
             <h4 className="text-lg font-semibold">Get in touch</h4>
             <p className="mt-2 text-sm text-gray-300">Share a few details and we’ll get back within 48 hours.</p>
 
-            <form className="mt-4 grid grid-cols-1 gap-3" onSubmit={(e) => e.preventDefault()}>
-              <input aria-label="Name" placeholder="Your name" className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
-              <input aria-label="Email" placeholder="Email" type="email" className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
-              <input aria-label="Phone" placeholder="Phone" className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
-              <textarea aria-label="Project details" placeholder="Tell us about your project" rows={4} className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
+            <form className="mt-4 grid grid-cols-1 gap-3" onSubmit={handleEnquirySubmit}>
+              <input required name="name" value={enquiry.name} onChange={handleEnquiryChange} aria-label="Name" placeholder="Your name" className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
+              <input name="email" value={enquiry.email} onChange={handleEnquiryChange} aria-label="Email" placeholder="Email" type="email" className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
+              <input required name="phone" value={enquiry.phone} onChange={handleEnquiryChange} aria-label="Phone" placeholder="Phone" className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
+              <textarea required name="message" value={enquiry.message} onChange={handleEnquiryChange} aria-label="Project details" placeholder="Tell us about your project" rows={4} className="px-3 py-2 rounded bg-gray-800 text-white outline-none" />
               <button type="submit" className="mt-2 w-full bg-white text-gray-900 px-4 py-2 rounded font-medium">Send message</button>
             </form>
 
-            <p className="mt-4 text-xs text-gray-400">Or email us at <a href="mailto:hello@designco.com" className="underline">hello@designco.com</a></p>
+            <p className="mt-4 text-xs text-gray-400">Or email us at <a href={siteConfig.mailLink} className="underline">{siteConfig.email}</a></p>
           </aside>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="border-t bg-white">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-sm">© {new Date().getFullYear()} DesignCo — Residential Interiors</div>
-          <nav className="flex gap-4 text-sm">
-            <a href="#projects" className="hover:underline">Projects</a>
-            <a href="#contact" className="hover:underline">Contact</a>
-            <a href="#" className="hover:underline">Privacy</a>
-          </nav>
-        </div>
-      </footer>
     </div>
     <Footer/>
     </>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const projects = [
   {
@@ -74,6 +75,15 @@ const InteriorPortfolio = () => {
             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-500"></div>
           </div>
         ))}
+      </div>
+
+      <div className="text-center mt-10">
+        <Link
+          to="/portfolio"
+          className="inline-block bg-[#4b2c2c] text-white px-8 py-3 rounded-md font-medium hover:bg-[#3a2222] transition"
+        >
+          View Full Portfolio
+        </Link>
       </div>
     </div>
   );

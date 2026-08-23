@@ -1,11 +1,23 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../Components/Header/Header";
 import Footer from "../../Components/Footer/Footer";
+import siteConfig from "../../config/siteConfig";
 
 export default function CommercialDesignPage({ projects = null }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const [enquiry, setEnquiry] = useState({ name: "", email: "", phone: "", message: "" });
+  const handleEnquiryChange = (e) => {
+    const { name, value } = e.target;
+    setEnquiry((prev) => ({ ...prev, [name]: value }));
+  };
+  const handleEnquirySubmit = (e) => {
+    e.preventDefault();
+    const body = `Name: ${enquiry.name}%0APhone: ${enquiry.phone}%0AEmail: ${enquiry.email}%0A%0AMessage:%0A${enquiry.message}`;
+    window.location.href = `mailto:${siteConfig.email}?subject=Commercial Design Enquiry&body=${body}`;
+  };
 
   const sampleProjects = [
     {
@@ -220,23 +232,38 @@ export default function CommercialDesignPage({ projects = null }) {
             </div>
 
             <form
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleEnquirySubmit}
               className="bg-white p-6 rounded-lg shadow-sm grid gap-3"
             >
               <input
+                required
+                name="name"
+                value={enquiry.name}
+                onChange={handleEnquiryChange}
                 placeholder="Name"
                 className="px-3 py-2 rounded bg-gray-100 outline-none"
               />
               <input
+                name="email"
+                value={enquiry.email}
+                onChange={handleEnquiryChange}
                 placeholder="Email"
                 type="email"
                 className="px-3 py-2 rounded bg-gray-100 outline-none"
               />
               <input
+                required
+                name="phone"
+                value={enquiry.phone}
+                onChange={handleEnquiryChange}
                 placeholder="Phone"
                 className="px-3 py-2 rounded bg-gray-100 outline-none"
               />
               <textarea
+                required
+                name="message"
+                value={enquiry.message}
+                onChange={handleEnquiryChange}
                 placeholder="Describe your project"
                 rows={4}
                 className="px-3 py-2 rounded bg-gray-100 outline-none"
@@ -250,25 +277,6 @@ export default function CommercialDesignPage({ projects = null }) {
             </form>
           </div>
         </section>
-
-        <footer className="border-t bg-white">
-          <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-sm">
-              © {new Date().getFullYear()} DesignCo — Commercial Interiors
-            </div>
-            <nav className="flex gap-4 text-sm">
-              <a href="#projects" className="hover:underline">
-                Projects
-              </a>
-              <a href="#contact" className="hover:underline">
-                Contact
-              </a>
-              <a href="#" className="hover:underline">
-                Privacy
-              </a>
-            </nav>
-          </div>
-        </footer>
       </div>
       <Footer />
     </>
